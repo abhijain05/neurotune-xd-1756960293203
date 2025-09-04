@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="ImageView">
+    <Title>Image View</Title>
+    <FormContainer id="formContainer1">
+      <FormElement id="formElement1">
+        <Label id="label1" text="Image URL"/>
+        <InputField id="inputField1" value="{/imageURL}" tooltip="Enter the URL of the image"/>
+      </FormElement>
+      <FormElement id="formElement2">
+        <Label id="label2" text="Image Alt Text"/>
+        <InputField id="inputField2" value="{/imageAltText}" tooltip="Enter alternative text for the image"/>
+      </FormElement>
+      <FormElement id="formElement3">
+        <Label id="label3" text="Image Caption"/>
+        <InputField id="inputField3" value="{/imageCaption}" tooltip="Enter a caption for the image"/>
+      </FormElement>
+      <Button id="button1" text="Display Image" press="handleDisplayImage"/>
+      <MessageArea id="messageArea1"/>
+      <TextView id="textView1" text="{/displayedImage}" visible="{/imageDisplayed}"/>
+    </FormContainer>
+  </View>
+  <Controller name="ImageViewController">
+    <!-- WDDOINIT -->
+    <wddoinit>
+      <![CDATA[
+        // Initialize data
+        wdContext.nodeImage.bindView("/ImageView");
+        wdContext.nodeImage.createElementAt(0);
+      ]]>
+    </wddoinit>
+    <!-- HANDLEDISPLAYIMAGE -->
+    <handleDisplayImage>
+      <![CDATA[
+        try {
+          // Get image URL
+          String imageUrl = wdContext.currentImageElement().getURL();
+
+          // Display image (replace with actual image display logic)
+          wdContext.currentImageElement().setDisplayedImage("Image displayed from URL: " + imageUrl);
+          wdContext.currentImageElement().setImageDisplayed(true);
+
+          // Display success message
+          wdComponentAPI.getMessageManager().reportSuccess("Image displayed successfully!");
+        } catch (Exception e) {
+          // Handle exceptions
+          wdComponentAPI.getMessageManager().reportException(e, true);
+        }
+      ]]>
+    </handleDisplayImage>
+  </Controller>
+</WebDynpro>
